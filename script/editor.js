@@ -360,12 +360,10 @@ function redrawCanvas(shapesList) {
             
             var canvas = document.getElementById('the-canvas')
             var canvasRect = canvas.getBoundingClientRect()
-            canvasRect.left += window.scrollX
-            canvasRect.top += window.scrollY
             groupMarking.style.position = 'absolute'
             var offset = 10
-            groupMarking.style.left = (canvasRect.left + shape.x - offset) + 'px'
-            groupMarking.style.top = (canvasRect.top + shape.y - shape.h - offset) + 'px'
+            groupMarking.style.left = (canvasRect.left + shape.x - offset + window.scrollX) + 'px'
+            groupMarking.style.top = (canvasRect.top + shape.y - shape.h - offset + window.scrollY) + 'px'
             groupMarking.style.width = (shape.w + 2*offset) + 'px'
             groupMarking.style.height = (shape.h + 2*offset) + 'px'
             
