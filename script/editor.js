@@ -391,6 +391,8 @@ function updateObjectCards(shape) {
         headerElement.classList.add('object-card-header')
         headerElement.innerHTML = shape.instanceName + ' : ' + shape.constructor.name
         element.append(headerElement)
+        element.addEventListener('mouseover', () => document.getElementById('group-' + shape.instanceName).classList.remove('hidden'))
+        element.addEventListener('mouseleave', () => document.getElementById('group-' + shape.instanceName).classList.add('hidden'))
         wrapper.append(element)
     }
 
