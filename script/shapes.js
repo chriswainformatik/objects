@@ -110,3 +110,70 @@ class DREIECK extends SHAPE {
         this.y = y
     }
 }
+
+
+class GRUPPE {
+    x = undefined
+    y = undefined
+    w = undefined
+    h = undefined
+    shapesList = []
+    type = 'group'
+
+    constructor(instanceName) {
+        this.instanceName = instanceName
+    }
+
+    nachrechtsbewegen(s) {
+        this.x += s
+        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x + s, shape.y))
+    }
+
+    nachlinksbewegen (s) {
+        this.x -= s
+        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x - s, shape.y))
+    }
+
+    nachobenbewegen(s) {
+        this.y -= s
+        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x , shape.y - s))
+    }
+
+    nachuntenbewegen(s) {
+        this.y += s
+        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x , shape.y - s))
+    }
+
+    objektaufnehmen(name) {
+        let o = runner.shapesList.find((instance) => instance.instanceName == name)
+        this.shapesList.push(o)
+
+        let minX = Infinity
+        for (const shape of this.shapesList) {
+            minX = Math.min(minX, shape.x)
+        }
+        this.x = minX
+
+        let maxX = -Infinity
+        for (const shape of this.shapesList) {
+            maxX = Math.max(maxX, shape.x+shape.w)
+        }
+        this.w = maxX - minX
+
+        let maxY = -Infinity
+        for (const shape of this.shapesList) {
+            maxY = Math.max(maxY, shape.y)
+        }
+        this.y = maxY
+
+        let minY = Infinity
+        for (const shape of this.shapesList) {
+            minY = Math.min(minY, shape.y-shape.h)
+        }
+        this.h = maxY - minY
+    }
+
+    objektentfernen(name) {
+        this.shapesList = this.shapesList.filter(shape => shape.instanceName !== name)
+    }
+}

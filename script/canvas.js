@@ -35,7 +35,16 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('check-show-grid').addEventListener('change', (e) => toggleGrid(e.target.checked))
     document.getElementById('check-show-grid-labels').addEventListener('change', (e) => toggleGridLabels(e.target.checked))
 
+    // show group outline on hover
+    document.getElementById('the-canvas').addEventListener('mouseover', showGroupOutlines)
+    document.getElementById('the-canvas').addEventListener('mouseout', hideGroupOutlines)
+
+    // show group outline on hover
+    document.getElementById('the-canvas').addEventListener('mouseover', showGroupOutlines)
+    document.getElementById('the-canvas').addEventListener('mouseout', hideGroupOutlines)
+
     resizeCanvas()
+    
 
 }, false);
 
@@ -47,4 +56,12 @@ function toggleGrid(enabled) {
 function toggleGridLabels(enabled) {
     labelsOn = enabled
     redrawCanvas(runner.shapesList)
+}
+
+function showGroupOutlines() {
+    Array.from(document.getElementsByClassName('group-outline')).forEach((element) => element.classList.remove('hidden'))
+}
+
+function hideGroupOutlines() {
+    Array.from(document.getElementsByClassName('group-outline')).forEach((element) => element.classList.add('hidden'))
 }

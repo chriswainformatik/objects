@@ -343,6 +343,26 @@ function redrawCanvas(shapesList) {
             ctx.fillRect(shape.x, shape.y - shape.h, shape.w, shape.h)
             ctx.setLineDash(getLineDash(shape.lineStyle))
             ctx.strokeRect(shape.x, shape.y - shape.h, shape.w, shape.h)
+        } else if (shape.type == 'group') {
+            // place a div on top of the canvas instead of drawing to it so you can toggle visibility on hover
+            var groupMarking = document.getElementById('group-' + shape.instanceName)
+            if (!groupMarking) {
+                groupMarking = document.createElement('div')
+                groupMarking.id = 'group-' + shape.instanceName
+                groupMarking.classList.add('group-outline')
+                groupMarking.classList.add('hidden')
+                groupMarking.style.border = '2px dashed #6c6c6c'
+                document.getElementById('canvas-wrapper').appendChild(groupMarking)
+            }
+            var canvas = document.getElementById('the-canvas')
+            var canvasRect = canvas.getBoundingClientRect()
+            var wrapperRect = document.getElementById('canvas-wrapper').getBoundingClientRect()
+            groupMarking.style.position = 'absolute'
+            var offset = 10
+            groupMarking.style.left = (canvasRect.left + shape.x - offset) + 'px'
+            groupMarking.style.top = (canvasRect.top + shape.y - shape.h - offset) + 'px'
+            groupMarking.style.width = (shape.w + 2*offset) + 'px'
+            groupMarking.style.height = (shape.h + 2*offset) + 'px'
         }
 
         updateObjectCards(shape)

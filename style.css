@@ -215,6 +215,7 @@ body {
     color: dimgray !important;
 }
 
+/* class card styles */
 .class-card-wrapper {
     display: none;
 }
@@ -241,6 +242,7 @@ td {
     border-bottom: #000000 solid 1px;
 }
 
+/* object card styles */
 .object-card {
     width: 220px;
     border: 1px solid #000000;
@@ -261,6 +263,7 @@ td {
     border-bottom: 1px solid #000000;
 }
 
+/* helper */
 .fade {
     /*opacity: 0;*/
     -webkit-transition: opacity linear;
@@ -273,7 +276,6 @@ td {
     transition-duration: 0.25s;
 }
 
-
 .sidebar-move-helper {
     position: relative;
     transition: all ease-in 300ms;
@@ -281,4 +283,8 @@ td {
 
 .sidebar-move-reverse-helper {
     transition: all ease-in 300ms;
+}
+
+.hidden {
+    display: none;
 }

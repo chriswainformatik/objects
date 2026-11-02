@@ -117,6 +117,9 @@ class CodeRunner {
                 case 'DREIECK':
                     shape = new DREIECK(instanceName)
                     break;
+                case 'GRUPPE':
+                    shape = new GRUPPE(instanceName)
+                    break;
                 default:
                     console.error('An error occured while running the code (after checking syntax and semantics)')
             }
@@ -135,6 +138,7 @@ class CodeRunner {
             }
             document.getElementById('the-canvas').appendChild(shapeCanvas)
             */
+
             if (updateDOMObject != null)
                 updateDOMObject(shape)
 
@@ -230,8 +234,9 @@ class CodeRunner {
                         throw new MyIllegalArgumentError(lineNumber, methodName, methodArguments[i], theMethod.parameters[i])
 
                 } else if (theMethod.parameters[i] == 'string') {
-                    // check if string is allowed value
-                    if (globalAllowedValues.find(v => v == methodArguments[i]) == undefined)
+                    // check if string is allowed value or object name
+                    if (globalAllowedValues.find(v => v == methodArguments[i]) == undefined
+                        && this.instancesList.find(instance => instance.name == methodArguments[i]) == undefined)
                         throw new MyIllegalArgumentError(lineNumber, methodName, methodArguments[i])
                 }
             }

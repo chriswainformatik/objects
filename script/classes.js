@@ -270,4 +270,67 @@ let globalClassesList = [
             },
         ],
     },
+    {
+        name: 'GRUPPE',
+        attributes: [
+            {
+                name: 'breite',
+                name2: 'w',
+                type: 'number',
+            },
+            {
+                name: 'höhe',
+                name2: 'h',
+                type: 'number'
+            },
+            {
+                name: 'xKoordinate',
+                name2: 'x',
+                type: 'number'
+            },
+            {
+                name: 'yKoordinate',
+                name2: 'y',
+                type: 'number'
+            },
+        ],
+        methods: [
+            {
+                name: 'ObjektAufnehmen',
+                parameters: [
+                    'string' // name
+                ],
+            },
+            {
+                name: 'ObjektEntfernen',
+                parameters: [
+                    'string' // name
+                ]
+            },
+            {
+                name: 'NachRechtsBewegen',
+                parameters: [
+                    'number', // distance
+                ]
+            },
+            {
+                name: 'NachLinksBewegen',
+                parameters: [
+                    'number', // distance
+                ]
+            },
+            {
+                name: 'NachObenBewegen',
+                parameters: [
+                    'number', // distance
+                ]
+            },
+            {
+                name: 'NachUntenBewegen',
+                parameters: [
+                    'number', // distance
+                ]
+            },
+        ],
+    }
 ]
