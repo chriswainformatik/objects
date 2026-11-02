@@ -148,32 +148,49 @@ class GRUPPE {
         let o = runner.shapesList.find((instance) => instance.instanceName == name)
         this.shapesList.push(o)
 
+        this.updateDimensions()
+    }
+
+    objektentfernen(name) {
+        this.shapesList = this.shapesList.filter(shape => shape.instanceName !== name)
+        this.updateDimensions()
+    }
+
+    updateDimensions() {
         let minX = Infinity
         for (const shape of this.shapesList) {
             minX = Math.min(minX, shape.x)
         }
         this.x = minX
+        if (this.x == Infinity) {
+            this.x = 0
+        }
 
         let maxX = -Infinity
         for (const shape of this.shapesList) {
             maxX = Math.max(maxX, shape.x+shape.w)
         }
         this.w = maxX - minX
+        if (this.w == -Infinity) {
+            this.w = 0
+        }
 
         let maxY = -Infinity
         for (const shape of this.shapesList) {
             maxY = Math.max(maxY, shape.y)
         }
         this.y = maxY
+        if (this.y == -Infinity) {
+            this.y = 0
+        }
 
         let minY = Infinity
         for (const shape of this.shapesList) {
             minY = Math.min(minY, shape.y-shape.h)
         }
         this.h = maxY - minY
-    }
-
-    objektentfernen(name) {
-        this.shapesList = this.shapesList.filter(shape => shape.instanceName !== name)
+        if (this.h == -Infinity) {
+            this.h = 0
+        }
     }
 }
