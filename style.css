@@ -215,6 +215,14 @@ body {
     color: dimgray !important;
 }
 
+.cm-repeatstart,
+.cm-repeatkeyword2,
+.cm-repeatend {
+    color: #7e0022;
+    font-weight: bold;
+}
+
+
 .class-card-wrapper {
     display: none;
 }

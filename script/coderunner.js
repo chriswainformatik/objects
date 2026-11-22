@@ -11,6 +11,11 @@ class CodeRunner {
     // shapes as objects that are drawn
     shapesList = []
 
+    // only needed for loops
+    repeat = false
+    repeatCount = 0
+    repeatFirstLineNumber = -1
+
 
     constructor(classesList) {
         this.classesList = classesList
@@ -81,27 +86,66 @@ class CodeRunner {
 
         // 3. execute commands
         var step = 0
-        this.runLine(step, updateDOMObject, redrawCanvas)
-        step++
-        var running = setInterval(() => {
-            this.runLine(step, updateDOMObject, redrawCanvas)
-            step++
-            if (step >= this.lines.length) {
-                setTimeout(function () {
-                    setActiveLine(-1)
-                    if (onComplete) onComplete()
-                    clearInterval(running)
-                }, this.stepDelay * 1000)
+        var runNextLine = () => {
+            while (step < this.lines.length && this.lines[step].toString().trim() === '') {
+                step++
             }
-        }, this.stepDelay * 1000)
+
+            if (step >= this.lines.length) {
+                setActiveLine(-1)
+                if (onComplete) onComplete()
+                return
+            }
+
+            var isRepeatEnd = this.runLine(step, updateDOMObject, redrawCanvas)
+            if (this.repeat && isRepeatEnd) {
+                step = this.repeatFirstLineNumber
+            } else {
+                step++
+            }
+            if (isRepeatEnd)
+                runNextLine()
+            else 
+                setTimeout(runNextLine, this.stepDelay * 1000)
+        }
+
+        runNextLine()
     }
 
+    /**
+     * 
+     * @param {*} lineNumber 
+     * @param {*} updateDOMObject 
+     * @param {*} redrawCanvas 
+     * @returns true if this line is the end repeat line (so that a jump back is initiated)
+     */
     runLine(lineNumber, updateDOMObject, redrawCanvas = null) {
-        setActiveLine(lineNumber)
         if (this.lines[lineNumber] === undefined)
             return
         var line = this.lines[lineNumber].toString()
+        
+        if (line.includes('*wiederhole'.toLocaleLowerCase()) || line.includes('endewiederhole'.toLocaleLowerCase())) {
+            if (this.repeatCount == 0) {
+                this.repeat = false
+            } else {
+                this.repeatCount--
+            }
+            return true
+        } else if (line.includes('wiederhole'.toLocaleLowerCase())) {
+            setActiveLine(lineNumber)
+            this.repeatCount = Number.parseInt(line.split(' ')[1]) - 1 // because I am checking at the end - repeat 0 times is semantically forbidden
+            if (this.repeatCount > 0) {
+                this.repeat = true
+                this.repeatFirstLineNumber = lineNumber+1
+            }
+            return false
+        }
+
+        setActiveLine(lineNumber)
+        
         line = line.replaceAll(' ', '')
+        line = line.replaceAll('\t', '')
+
         if (line.includes(':')) {
             // create elements
             var instanceName = line.split(':')[0]
@@ -164,19 +208,35 @@ class CodeRunner {
         } else {
             console.error('An error occured while running the code (after checking syntax and semantics)')
         }
+        return false
     }
 
     checkSemantics(lineNumber, line) {
         line = line.toString()
-        line = line.replaceAll(' ', '')
+        
         var tokens = []
+        if (line.toLocaleLowerCase().match('wiederhole [0-9]+ mal:')) {
+            tokens = line.split(' ')
+            var repeatCount = Number.parseInt(tokens[1])
+            if (isNaN(repeatCount) || repeatCount <= 0)
+                throw new MyIllegalArgumentError(lineNumber, repeatCount)
+            return
+        }
+
+        if (line.toLocaleLowerCase() == '*wiederhole' || line.toLocaleLowerCase() == 'endewiederhole')
+            return
+
+        line = line.replaceAll(' ', '')
+        line = line.replaceAll('\t', '')
+
         if (line.includes(':')) {
             tokens = line.split(':')
             var instanceName = tokens[0]
+            if (keywords.includes(instanceName))
+                throw new IllegalIdentifierError(lineNumber, instanceName)
             var className = tokens[1]
-            if (this.classesList.find(cls => cls.name == className) == undefined) {
+            if (this.classesList.find(cls => cls.name == className) == undefined)
                 throw new NoSuchClassError(lineNumber, className)
-            }
             if (this.instancesList.find(inst => inst.name == instanceName) == undefined) {
                 var newInstance = {
                     name: instanceName,
@@ -191,6 +251,8 @@ class CodeRunner {
         } else if (line.includes('.')) {
             tokens = line.split('.')
             var instanceName = tokens[0]
+            if (keywords.includes(instanceName))
+                throw new IllegalIdentifierError(lineNumber, instanceName)
             var method = tokens[1]
             var methodName = method.split('(')[0]
             var methodArguments = method.substring(0, method.length - 1).split('(')[1].split(',')
@@ -267,7 +329,12 @@ class CodeRunner {
         line = line.toString()
         if (line == '')
             return
+        if (line.toLocaleLowerCase() == 'endewiederhole' || line.toLocaleLowerCase() == '*wiederhole')
+            return
+        if (line.toLocaleLowerCase().match('wiederhole [0-9]+ mal:'))
+            return
         line = line.replaceAll(' ', '')
+        line = line.replaceAll('\t', '')
         var state = 1
         var seperatorIndex = -1
         if (!line[0].match('[a-zA-Z]')) {

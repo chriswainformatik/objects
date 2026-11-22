@@ -88,6 +88,18 @@ let globalClassesList = [
                     'string'
                 ]
             },
+            {
+                name : 'NachRechtsBewegen',
+                parameters: [
+                    'number'
+                ]
+            },
+            {
+                name : 'NachObenBewegen',
+                parameters: [
+                    'number'
+                ]
+            },
         ],
     },
     {

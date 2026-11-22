@@ -56,6 +56,16 @@ class KREIS extends SHAPE {
         this.fillColor = globalColorNames[f]
         this.mittelpunktsetzen(this.x, this.y)
     }
+
+    nachrechtsbewegen(d) {
+        this.x = this.x + d
+        this.mittelpunktsetzen(this.x, this.y)
+    }
+
+    nachobenbewegen(d) {
+        this.y = this.y - d
+        this.mittelpunktsetzen(this.x, this.y)
+    }
 }
 
 class RECHTECK extends SHAPE {

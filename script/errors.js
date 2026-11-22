@@ -67,3 +67,20 @@ class MyIllegalArgumentError extends Error {
             this.lineNumber = lineNumber
     }
 }
+
+class IllegalIdentifierError extends Error {
+    constructor(lineNumber, instanceName) {
+        super('Illegal instance name: ' + instanceName)
+        this.instanceName = instanceName
+        this.lineNumber = lineNumber
+        this.germanText = '<b><i>' + instanceName + '</i></b> darf nicht als Objektbezeichner verwendet werden!'
+    }
+}
+
+class IllegalRepeatCountNumber extends Error {
+    constructor(lineNumber, repeatCount) {
+        super('Illega repeat count: ' + repeatCount)
+        this.lineNumber = lineNumber
+        this.germanText = '<b><i>' + repeatCount + '</i></b> ist keine gültige Anzahl an Wiederholungen!'
+    }
+}

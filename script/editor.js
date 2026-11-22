@@ -3,6 +3,8 @@
  */
 CodeMirror.defineSimpleMode("objectslang", {
     start: [
+        { regex: /wiederhole |Wiederhole /, token: "repeatstart", next: "repeatcount" },
+        { regex: /\*wiederhole|endewiederhole|\*Wiederhole|Endewiederhole/, token: "repeatend", next: "start" },
         { regex: /[a-zA-Z][a-zA-Z0-9]*/, token: "identifier", next: "seperator" }
     ],
     seperator: [
@@ -26,9 +28,16 @@ CodeMirror.defineSimpleMode("objectslang", {
     paramseperator: [
         { regex: /,/, next: "param" },
         { regex: /\)/, next: "start" }
-    ]
+    ],
+    repeatcount: [
+        { regex: /[0-9]+/, token: "number", next: "repeatkeyword2"}
+    ],
+    repeatkeyword2: [
+        { regex: / mal:| Mal:/, token: "repeatkeyword2", next: "start" }
+    ],
 })
 
+const keywords = [ "wiederhole", "endewiederhole" ]
 
 /**
  * Create the CodeMirror instance.
