@@ -53,21 +53,11 @@ You can use Objects! directly in your web browser without any installation:
 
 ## 🛠️ Self-Hosting
 
-### Option 1: Manual Installation
+### Manual Installation
 1. Download the latest release from the [Releases](https://github.com/chriswainformatik/objects/releases) page.
 2. Unpack the archive into a subfolder on your web server or a local directory.
 3. For local usage: Open `index.html` directly in your browser.
 
-### Option 2: Installation Script
-**Linux / macOS:** Run the installation script via bash:
-```bash
-curl -sSL https://raw.githubusercontent.com/chriswainformatik/objects/main/install.sh | bash
-```
-
-**Windows:** Run the installation script in PowerShell:
-```powershell
-irm https://raw.githubusercontent.com/chriswainformatik/objects/main/install.ps1 | iex
-```
 
 ---
 

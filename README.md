@@ -54,21 +54,10 @@ Objects! ohne Installation direkt im Browser ausprobieren:
 
 ## 🛠️ Objects! selbst hosten
 
-### Option 1: Manuelle Installation
+### Manuelle Installation
 1. Lade das neueste Release von der [Releases-Seite](https://github.com/chriswainformatik/objects/releases) herunter.
 2. Entpacke das Archiv in einen Unterordner deines Webservers oder ein lokales Verzeichnis.
 3. Für die lokale Nutzung: Öffne die Datei `index.html` direkt im Browser.
-
-### Option 2: Installationsskript
-**Linux / macOS:** Führe das Installationsskript über die Bash aus:
-```bash
-curl -sSL https://raw.githubusercontent.com/chriswainformatik/objects/main/install.sh | bash
-```
-
-**Windows:** Führe das Installationsskript in der PowerShell aus:
-```powershell
-irm https://raw.githubusercontent.com/chriswainformatik/objects/main/install.ps1 | iex
-```
 
 ---
 
