@@ -311,6 +311,9 @@ function redrawCanvas(shapesList) {
         }
     }
 
+    // shapes may have changed since they were added to a group
+    shapesList.filter((shape) => shape.type == 'group').forEach((group) => group.updateDimensions())
+
     shapesList.forEach((shape) => {
         ctx.fillStyle = shape.fillColor
         ctx.strokeStyle = shape.lineColor
@@ -346,7 +349,7 @@ function redrawCanvas(shapesList) {
             ctx.fillRect(shape.x, shape.y - shape.h, shape.w, shape.h)
             ctx.setLineDash(getLineDash(shape.lineStyle))
             ctx.strokeRect(shape.x, shape.y - shape.h, shape.w, shape.h)
-        } else if (shape.type == 'group' && shape.w > 0 && shape.y > 0) {
+        } else if (shape.type == 'group' && shape.w > 0 && shape.h > 0) {
             // place a div on top of the canvas instead of drawing to it so you can toggle visibility on hover
             var groupMarking = document.getElementById('group-' + shape.instanceName)
             if (!groupMarking) {
@@ -355,15 +358,16 @@ function redrawCanvas(shapesList) {
                 groupMarking.classList.add('group-outline')
                 groupMarking.classList.add('hidden')
                 groupMarking.style.border = '2px dashed #6c6c6c'
-                document.getElementById('canvas-wrapper').appendChild(groupMarking)
+                theCanvas.parentElement.appendChild(groupMarking)
             }
             
-            var canvas = document.getElementById('the-canvas')
-            var canvasRect = canvas.getBoundingClientRect()
+            // the canvas fills its parent element, so canvas coordinates can be used directly
             groupMarking.style.position = 'absolute'
+            // keep hover events on the canvas
+            groupMarking.style.pointerEvents = 'none'
             var offset = 10
-            groupMarking.style.left = (canvasRect.left + shape.x - offset + window.scrollX) + 'px'
-            groupMarking.style.top = (canvasRect.top + shape.y - shape.h - offset + window.scrollY) + 'px'
+            groupMarking.style.left = (shape.x - offset) + 'px'
+            groupMarking.style.top = (shape.y - shape.h - offset) + 'px'
             groupMarking.style.width = (shape.w + 2*offset) + 'px'
             groupMarking.style.height = (shape.h + 2*offset) + 'px'
             

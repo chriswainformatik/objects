@@ -28,6 +28,13 @@ class SHAPE {
     linienartsetzen(a) {
         this.lineStyle = globalLineStyleNames[a]
     }
+
+    /**
+     * Returns the edges of the shape on the canvas. (x, y) is the bottom left corner.
+     */
+    getBounds() {
+        return { left: this.x, right: this.x + this.w, top: this.y - this.h, bottom: this.y }
+    }
 }
 
 class KREIS extends SHAPE {
@@ -39,6 +46,12 @@ class KREIS extends SHAPE {
         this.y = 150
         this.x = 100
         this.type = 'circle'
+    }
+
+    // (x, y) is the center of a circle
+    getBounds() {
+        const r = this.w / 2
+        return { left: this.x - r, right: this.x + r, top: this.y - r, bottom: this.y + r }
     }
 
     radiussetzen(r) {
@@ -125,29 +138,26 @@ class GRUPPE {
     }
 
     nachrechtsbewegen(s) {
-        this.x += s
-        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x + s, shape.y))
+        this.moveBy(s, 0)
     }
 
-    nachlinksbewegen (s) {
-        this.x -= s
-        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x - s, shape.y))
+    nachlinksbewegen(s) {
+        this.moveBy(-s, 0)
     }
 
     nachobenbewegen(s) {
-        this.y -= s
-        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x , shape.y - s))
+        this.moveBy(0, -s)
     }
 
     nachuntenbewegen(s) {
-        this.y += s
-        this.shapesList.forEach((shape) => shape.positionsetzen(shape.x , shape.y - s))
+        this.moveBy(0, s)
     }
 
     objektaufnehmen(name) {
         let o = runner.shapesList.find((instance) => instance.instanceName == name)
-        this.shapesList.push(o)
-
+        if (o) {
+            this.shapesList.push(o)
+        }
         this.updateDimensions()
     }
 
@@ -156,41 +166,52 @@ class GRUPPE {
         this.updateDimensions()
     }
 
+    /**
+     * Moves all shapes of the group. Positive values move to the right / down.
+     */
+    moveBy(dx, dy) {
+        for (const shape of this.getShapes()) {
+            shape.x += dx
+            shape.y += dy
+        }
+        this.updateDimensions()
+    }
+
+    /**
+     * Returns every drawable shape of the group exactly once, including the shapes of nested groups.
+     */
+    getShapes(visited = new Set()) {
+        visited.add(this)
+        for (const shape of this.shapesList) {
+            if (visited.has(shape)) continue
+            if (shape.type == 'group') {
+                shape.getShapes(visited)
+            } else {
+                visited.add(shape)
+            }
+        }
+        return [...visited].filter(shape => shape.type != 'group')
+    }
+
+    /**
+     * Sets position (bottom left corner) and size of the group to the bounding box of its shapes.
+     */
     updateDimensions() {
-        let minX = Infinity
-        for (const shape of this.shapesList) {
-            minX = Math.min(minX, shape.x)
-        }
-        this.x = minX
-        if (this.x == Infinity) {
-            this.x = 0
+        const shapes = this.getShapes()
+        if (shapes.length == 0) {
+            this.x = this.y = this.w = this.h = 0
+            return
         }
 
-        let maxX = -Infinity
-        for (const shape of this.shapesList) {
-            maxX = Math.max(maxX, shape.x+shape.w)
-        }
-        this.w = maxX - minX
-        if (this.w == -Infinity) {
-            this.w = 0
-        }
+        const boxes = shapes.map(shape => shape.getBounds())
+        const left = Math.min(...boxes.map(b => b.left))
+        const right = Math.max(...boxes.map(b => b.right))
+        const top = Math.min(...boxes.map(b => b.top))
+        const bottom = Math.max(...boxes.map(b => b.bottom))
 
-        let maxY = -Infinity
-        for (const shape of this.shapesList) {
-            maxY = Math.max(maxY, shape.y)
-        }
-        this.y = maxY
-        if (this.y == -Infinity) {
-            this.y = 0
-        }
-
-        let minY = Infinity
-        for (const shape of this.shapesList) {
-            minY = Math.min(minY, shape.y-shape.h)
-        }
-        this.h = maxY - minY
-        if (this.h == -Infinity) {
-            this.h = 0
-        }
+        this.x = left
+        this.y = bottom
+        this.w = right - left
+        this.h = bottom - top
     }
 }
