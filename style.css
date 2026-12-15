@@ -223,6 +223,15 @@ body {
 }
 
 
+.cm-repeatstart,
+.cm-repeatkeyword2,
+.cm-repeatend {
+    color: #7e0022;
+    font-weight: bold;
+}
+
+
+/* class card styles */
 .class-card-wrapper {
     display: none;
 }
@@ -249,14 +258,13 @@ td {
     border-bottom: #000000 solid 1px;
 }
 
+/* object card styles */
 .object-card {
     width: 220px;
     border: 1px solid #000000;
     border-radius: 15px;
     padding-left: 0;
     padding-right: 0;
-    margin-right: 1em;
-    margin-bottom: 1.5em;
 }
 
 .object-card>div {
@@ -269,6 +277,99 @@ td {
     border-bottom: 1px solid #000000;
 }
 
+/* object diagram: group members are placed below their group and connected by lines */
+#object-diagram {
+    --line: 1px solid #6c6c6c;
+    --line-height: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    overflow-x: auto;
+    padding: 0;
+}
+
+.object-node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+#object-diagram>.object-node {
+    margin-right: 1em;
+    margin-bottom: 1.5em;
+}
+
+/* groups are placed before objects that do not belong to a group */
+#object-diagram>.object-node-group {
+    order: -1;
+}
+
+.object-members {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    margin-top: var(--line-height);
+}
+
+.object-members:empty {
+    display: none;
+}
+
+/* line from the group down to the horizontal line */
+.object-members::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: calc(-1 * var(--line-height));
+    height: var(--line-height);
+    border-left: var(--line);
+}
+
+.object-members::after {
+    content: "enthält >";
+    position: absolute;
+    left: calc(50% + 0.5em);
+    top: calc(-1 * var(--line-height));
+    line-height: var(--line-height);
+    font-size: 0.8rem;
+    color: #6c6c6c;
+}
+
+.object-members>.object-node {
+    padding: var(--line-height) 0.5em 0;
+}
+
+/* line from the horizontal line down to the member */
+.object-members>.object-node::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: var(--line-height);
+    border-left: var(--line);
+}
+
+/* horizontal line, starts at the first member and ends at the last one */
+.object-members>.object-node::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    border-top: var(--line);
+}
+
+.object-members>.object-node:first-child::after {
+    left: 50%;
+}
+
+.object-members>.object-node:last-child::after {
+    right: 50%;
+}
+
+/* helper */
 .fade {
     /*opacity: 0;*/
     -webkit-transition: opacity linear;
@@ -281,7 +382,6 @@ td {
     transition-duration: 0.25s;
 }
 
-
 .sidebar-move-helper {
     position: relative;
     transition: all ease-in 300ms;
@@ -289,4 +389,8 @@ td {
 
 .sidebar-move-reverse-helper {
     transition: all ease-in 300ms;
+}
+
+.hidden {
+    display: none;
 }

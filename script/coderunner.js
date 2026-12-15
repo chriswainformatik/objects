@@ -170,6 +170,9 @@ class CodeRunner {
                 case 'DREIECK':
                     shape = new DREIECK(instanceName)
                     break;
+                case 'GRUPPE':
+                    shape = new GRUPPE(instanceName)
+                    break;
                 default:
                     console.error('An error occured while running the code (after checking syntax and semantics)')
             }
@@ -188,6 +191,7 @@ class CodeRunner {
             }
             document.getElementById('the-canvas').appendChild(shapeCanvas)
             */
+
             if (updateDOMObject != null)
                 updateDOMObject(shape)
 
@@ -255,6 +259,7 @@ class CodeRunner {
                 var newInstance = {
                     name: instanceName,
                     class: className,
+                    group: null, // name of the group the object belongs to
                 }
                 this.instancesList.push(newInstance)
                 globalInstancesList.push(newInstance)
@@ -306,14 +311,46 @@ class CodeRunner {
                         throw new MyIllegalArgumentError(lineNumber, methodName, methodArguments[i], theMethod.parameters[i])
 
                 } else if (theMethod.parameters[i] == 'string') {
-                    // check if string is allowed value
-                    if (globalAllowedValues.find(v => v == methodArguments[i]) == undefined)
+                    // check if string is allowed value or object name
+                    if (globalAllowedValues.find(v => v == methodArguments[i]) == undefined
+                        && this.instancesList.find(instance => instance.name == methodArguments[i]) == undefined)
                         throw new MyIllegalArgumentError(lineNumber, methodName, methodArguments[i])
                 }
             }
+            if (className == 'GRUPPE')
+                this.checkGroupMembership(lineNumber, instanceName, theMethod.name, methodArguments[0])
         }
 
         return true
+    }
+
+    /**
+     * Keeps track of which object belongs to which group and makes sure that
+     *  - an object is part of a single group only
+     *  - a group does not contain itself (directly or indirectly)
+     * 
+     * @param {int} lineNumber number of the line that is checked
+     * @param {string} groupName name of the group the method is called on
+     * @param {string} methodName name of the called method
+     * @param {string} objectName name of the object that is added or removed
+     */
+    checkGroupMembership(lineNumber, groupName, methodName, objectName) {
+        const findInstance = (name) => this.instancesList.find(inst => inst.name == name)
+        const object = findInstance(objectName)
+        if (object == undefined)
+            return
+
+        if (methodName == 'ObjektAufnehmen') {
+            for (let g = findInstance(groupName); g != undefined; g = findInstance(g.group)) {
+                if (g == object)
+                    throw new CyclicGroupError(lineNumber, groupName, objectName)
+            }
+            if (object.group != null)
+                throw new AlreadyInGroupError(lineNumber, objectName, object.group)
+            object.group = groupName
+        } else if (methodName == 'ObjektEntfernen' && object.group == groupName) {
+            object.group = null
+        }
     }
 
     createInstance(instanceName, className) {
@@ -407,7 +444,8 @@ class CodeRunner {
                     }
                     break;
                 case 5:
-                    if (line[i].match('[a-zäöüßA-ZÄÖÜ]')) {
+                    // object names may contain digits
+                    if (line[i].match('[a-zäöüßA-ZÄÖÜ0-9]')) {
                         state = 5
                     } else if (line[i] == ',' && !quoteOpen) {
                         state = 4

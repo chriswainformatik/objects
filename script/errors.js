@@ -52,6 +52,30 @@ class WrongArgumentCountError extends Error {
     }
 }
 
+class AlreadyInGroupError extends Error {
+    constructor(lineNumber, objectName, groupName) {
+        super('Object ' + objectName + ' is already part of group ' + groupName)
+        this.objectName = objectName
+        this.groupName = groupName
+        this.lineNumber = lineNumber
+        this.germanText = 'Das Objekt <b><i>' + objectName + '</i></b> gehört bereits zur Gruppe <b><i>' + groupName + '</i></b>!'
+    }
+}
+
+class CyclicGroupError extends Error {
+    constructor(lineNumber, groupName, objectName) {
+        super('Group ' + groupName + ' cannot contain ' + objectName + ' (cycle)')
+        this.groupName = groupName
+        this.objectName = objectName
+        this.lineNumber = lineNumber
+        if (groupName == objectName) {
+            this.germanText = 'Die Gruppe <b><i>' + groupName + '</i></b> kann sich nicht selbst aufnehmen!'
+        } else {
+            this.germanText = 'Die Gruppe <b><i>' + groupName + '</i></b> kann <b><i>' + objectName + '</i></b> nicht aufnehmen, weil sie selbst in <b><i>' + objectName + '</i></b> enthalten ist!'
+        }
+    }
+}
+
 class MyIllegalArgumentError extends Error {
     constructor(lineNumber, methodName, argument, datatype) {
         if (datatype === undefined) {

@@ -314,6 +314,9 @@ function redrawCanvas(shapesList) {
     ctx.clearRect(0, 0, w, h)
     ctx.save()
 
+    // clear group outlines
+    Array.from(document.getElementsByClassName('group-outline')).forEach((element) => element.remove())
+
     // Draw grid if enabled
     if (gridOn) {
         var gridColor = '#d0d0d0'
@@ -350,6 +353,9 @@ function redrawCanvas(shapesList) {
         }
     }
 
+    // shapes may have changed since they were added to a group
+    shapesList.filter((shape) => shape.type == 'group').forEach((group) => group.updateDimensions())
+
     shapesList.forEach((shape) => {
         ctx.fillStyle = shape.fillColor
         ctx.strokeStyle = shape.lineColor
@@ -385,12 +391,53 @@ function redrawCanvas(shapesList) {
             ctx.fillRect(shape.x, shape.y - shape.h, shape.w, shape.h)
             ctx.setLineDash(getLineDash(shape.lineStyle))
             ctx.strokeRect(shape.x, shape.y - shape.h, shape.w, shape.h)
+        } else if (shape.type == 'group' && shape.w > 0 && shape.h > 0) {
+            // place a div on top of the canvas instead of drawing to it so you can toggle visibility on hover
+            var groupMarking = document.getElementById('group-' + shape.instanceName)
+            if (!groupMarking) {
+                groupMarking = document.createElement('div')
+                groupMarking.id = 'group-' + shape.instanceName
+                groupMarking.classList.add('group-outline')
+                groupMarking.classList.add('hidden')
+                groupMarking.style.border = '2px dashed #6c6c6c'
+                theCanvas.parentElement.appendChild(groupMarking)
+            }
+            
+            // the canvas fills its parent element, so canvas coordinates can be used directly
+            groupMarking.style.position = 'absolute'
+            // keep hover events on the canvas
+            groupMarking.style.pointerEvents = 'none'
+            var offset = 10
+            groupMarking.style.left = (shape.x - offset) + 'px'
+            groupMarking.style.top = (shape.y - shape.h - offset) + 'px'
+            groupMarking.style.width = (shape.w + 2*offset) + 'px'
+            groupMarking.style.height = (shape.h + 2*offset) + 'px'
+            
         }
 
         updateObjectCards(shape)
     })
+    updateObjectDiagram(shapesList)
 
     ctx.restore()
+}
+
+/**
+ * Arranges the object cards as trees: the members of a group are placed below the card of the group.
+ * Nodes are only moved if their group has changed. The connecting lines are drawn by CSS.
+ * 
+ * @param {*} shapesList List of shapes with their current state. All object cards must already exist.
+ */
+function updateObjectDiagram(shapesList) {
+    shapesList.forEach((shape) => {
+        var node = document.getElementById('object-node-' + shape.instanceName)
+        var parent = shape.group == null
+            ? document.getElementById('object-diagram')
+            : document.getElementById('object-members-' + shape.group.instanceName)
+        if (node.parentElement != parent) {
+            parent.append(node)
+        }
+    })
 }
 
 /**
@@ -403,7 +450,9 @@ function updateObjectCards(shape) {
     var objectCard = document.getElementById('object-card-' + shape.instanceName)
     if (objectCard == undefined) {
         // create new object card
-        var wrapper = document.getElementById('object-cards-wrapper');
+        var node = document.createElement('div')
+        node.id = 'object-node-' + shape.instanceName
+        node.classList.add('object-node')
         var element = document.createElement('div')
         element.id = 'object-card-' + shape.instanceName
         element.classList.add('object-card')
@@ -413,7 +462,20 @@ function updateObjectCards(shape) {
         headerElement.classList.add('object-card-header')
         headerElement.innerHTML = shape.instanceName + ' : ' + shape.constructor.name
         element.append(headerElement)
-        wrapper.append(element)
+        if (shape.type == 'group') {
+            // empty groups do not have an outline
+            element.addEventListener('mouseover', () => document.getElementById('group-' + shape.instanceName)?.classList.remove('hidden'))
+            element.addEventListener('mouseleave', () => document.getElementById('group-' + shape.instanceName)?.classList.add('hidden'))
+        }
+        node.append(element)
+        if (shape.type == 'group') {
+            node.classList.add('object-node-group')
+            var membersElement = document.createElement('div')
+            membersElement.id = 'object-members-' + shape.instanceName
+            membersElement.classList.add('object-members')
+            node.append(membersElement)
+        }
+        document.getElementById('object-diagram').append(node)
     }
 
     objectCard = document.getElementById('object-card-' + shape.instanceName)
@@ -498,7 +560,7 @@ function updateObjectCards(shape) {
  * Removes all the object cards. This must be called everytime the code is run.
  */
 function clearObjectCards() {
-    document.getElementById('object-cards-wrapper').innerHTML = '<div class="row"><h5>Objektkarten:</h5></div>'
+    document.getElementById('object-diagram').innerHTML = ''
 }
 
 /**
