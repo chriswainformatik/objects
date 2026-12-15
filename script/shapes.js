@@ -8,6 +8,8 @@ class SHAPE {
     lineWidth = 4
     lineStyle = 'solid'
     type = undefined
+    // the group this shape belongs to
+    group = null
 
     constructor(instanceName) {
         this.instanceName = instanceName
@@ -132,6 +134,8 @@ class GRUPPE {
     h = undefined
     shapesList = []
     type = 'group'
+    // the group this group belongs to
+    group = null
 
     constructor(instanceName) {
         this.instanceName = instanceName
@@ -153,17 +157,37 @@ class GRUPPE {
         this.moveBy(0, s)
     }
 
+    /**
+     * Adds an object to the group. An object can only be part of a single group and a group must not
+     * contain itself (directly or indirectly). Violations are reported by the semantics check before
+     * the code is run, so they are just ignored here.
+     */
     objektaufnehmen(name) {
         let o = runner.shapesList.find((instance) => instance.instanceName == name)
-        if (o) {
+        if (o && o.group == null && !this.isInside(o)) {
             this.shapesList.push(o)
+            o.group = this
         }
         this.updateDimensions()
     }
 
     objektentfernen(name) {
-        this.shapesList = this.shapesList.filter(shape => shape.instanceName !== name)
+        let o = this.shapesList.find((shape) => shape.instanceName == name)
+        if (o) {
+            this.shapesList = this.shapesList.filter(shape => shape !== o)
+            o.group = null
+        }
         this.updateDimensions()
+    }
+
+    /**
+     * Checks if this group is the given shape or is contained in it (directly or indirectly).
+     */
+    isInside(shape) {
+        for (let g = this; g != null; g = g.group) {
+            if (g === shape) return true
+        }
+        return false
     }
 
     /**
