@@ -70,9 +70,13 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 
     // velocity control
-    document.getElementById('velocity').addEventListener('change', function (event) {
-        runner.setStepDelay(2 - event.target.value)
-    })
+    var velocityInput = document.getElementById('velocity')
+    var applyVelocity = () => runner.setStepDelay(velocityInput.max - velocityInput.value)
+    // 'input' fires while dragging, 'change' only after releasing the slider
+    velocityInput.addEventListener('input', applyVelocity)
+    applyVelocity()
+    // browsers may restore the slider position after a reload without firing an event
+    window.addEventListener('pageshow', applyVelocity)
 
     // autocompletion options
     // load settings from web storage

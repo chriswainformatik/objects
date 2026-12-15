@@ -19,6 +19,11 @@ class CodeRunner {
     repeatCount = 0
     repeatFirstLineNumber = -1
 
+    // the step that is waiting for its delay to pass: { run, startTime, timer }, or null
+    pendingStep = null
+    // onComplete callback of the current run, or null if no code is running
+    onRunComplete = null
+
 
     constructor(classesList) {
         this.classesList = classesList
@@ -28,8 +33,51 @@ class CodeRunner {
         this.lines = ll
     }
 
+    /**
+     * Sets the delay between two lines. If code is running, this also affects the current line.
+     * 
+     * @param {number} delay in seconds
+     */
     setStepDelay(delay) {
         this.stepDelay = delay
+        if (this.pendingStep != null)
+            this.startStepTimer()
+    }
+
+    /**
+     * Runs the given function after the step delay.
+     */
+    scheduleStep(run) {
+        this.pendingStep = { run: run, startTime: performance.now(), timer: undefined }
+        this.startStepTimer()
+    }
+
+    /**
+     * (Re)starts the timer of the pending step, taking into account the time that has already passed.
+     */
+    startStepTimer() {
+        var pending = this.pendingStep
+        clearTimeout(pending.timer)
+        var elapsed = performance.now() - pending.startTime
+        pending.timer = setTimeout(() => {
+            this.pendingStep = null
+            pending.run()
+        }, Math.max(0, this.stepDelay * 1000 - elapsed))
+    }
+
+    /**
+     * Ends the current run (if there is one) and notifies its onComplete callback.
+     */
+    finishRun() {
+        if (this.pendingStep != null)
+            clearTimeout(this.pendingStep.timer)
+        this.pendingStep = null
+        this.repeat = false
+        this.repeatCount = 0
+
+        var onComplete = this.onRunComplete
+        this.onRunComplete = null
+        if (onComplete) onComplete()
     }
 
     setExpertMode(enabled) {
@@ -58,6 +106,9 @@ class CodeRunner {
      * @param {function} onComplete callback function called when execution completes
      */
     runCode(syntaxError, semanticError, setActiveLine, updateDOMObject, redrawCanvas = null, onComplete = null) {
+        // only one run at a time, otherwise the lines of both runs would be executed alternately
+        this.finishRun()
+
         for (var i = 0; i < this.lines.length; i++) {
             var line = this.lines[i].toString()
             // 1. check syntax
@@ -92,6 +143,7 @@ class CodeRunner {
         }
 
         // 3. execute commands
+        this.onRunComplete = onComplete
         var step = 0
         var runNextLine = () => {
             while (step < this.lines.length && this.lines[step].toString().trim() === '') {
@@ -100,7 +152,7 @@ class CodeRunner {
 
             if (step >= this.lines.length) {
                 setActiveLine(-1)
-                if (onComplete) onComplete()
+                this.finishRun()
                 return
             }
 
@@ -113,7 +165,7 @@ class CodeRunner {
             if (isRepeatEnd)
                 runNextLine()
             else 
-                setTimeout(runNextLine, this.stepDelay * 1000)
+                this.scheduleStep(runNextLine)
         }
 
         runNextLine()
