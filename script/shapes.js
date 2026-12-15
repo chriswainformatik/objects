@@ -28,6 +28,22 @@ class SHAPE {
     linienartsetzen(a) {
         this.lineStyle = globalLineStyleNames[a]
     }
+
+    nachrechtsbewegen(d) {
+        this.x += d
+    }
+
+    nachlinksbewegen(d) {
+        this.x -= d
+    }
+
+    nachobenbewegen(d) {
+        this.y -= d
+    }
+
+    nachuntenbewegen(d) {
+        this.y += d
+    }
 }
 
 class KREIS extends SHAPE {
@@ -54,16 +70,6 @@ class KREIS extends SHAPE {
 
     füllfarbesetzen(f) {
         this.fillColor = globalColorNames[f]
-        this.mittelpunktsetzen(this.x, this.y)
-    }
-
-    nachrechtsbewegen(d) {
-        this.x = this.x + d
-        this.mittelpunktsetzen(this.x, this.y)
-    }
-
-    nachobenbewegen(d) {
-        this.y = this.y - d
         this.mittelpunktsetzen(this.x, this.y)
     }
 }

@@ -1,3 +1,31 @@
+// methods inherited from SHAPE, available in every class
+const shapeMethods = [
+    {
+        name: 'NachRechtsBewegen',
+        parameters: [
+            'number' // distance
+        ]
+    },
+    {
+        name: 'NachLinksBewegen',
+        parameters: [
+            'number' // distance
+        ]
+    },
+    {
+        name: 'NachObenBewegen',
+        parameters: [
+            'number' // distance
+        ]
+    },
+    {
+        name: 'NachUntenBewegen',
+        parameters: [
+            'number' // distance
+        ]
+    },
+]
+
 // name: display name
 // name2: internal name
 let globalClassesList = [
@@ -88,18 +116,7 @@ let globalClassesList = [
                     'string'
                 ]
             },
-            {
-                name : 'NachRechtsBewegen',
-                parameters: [
-                    'number'
-                ]
-            },
-            {
-                name : 'NachObenBewegen',
-                parameters: [
-                    'number'
-                ]
-            },
+            ...shapeMethods,
         ],
     },
     {
@@ -190,6 +207,7 @@ let globalClassesList = [
                     'string'
                 ]
             },
+            ...shapeMethods,
         ],
     },
     {
@@ -280,6 +298,7 @@ let globalClassesList = [
                     'string'
                 ]
             },
+            ...shapeMethods,
         ],
     },
 ]
