@@ -312,7 +312,7 @@ td {
 }
 
 .object-members::after {
-    content: "enthält";
+    content: "enthält >";
     position: absolute;
     left: calc(50% + 0.5em);
     top: calc(-1 * var(--line-height));
