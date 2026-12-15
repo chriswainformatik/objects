@@ -4,6 +4,9 @@ class CodeRunner {
     classesList = []
     methodsCaseSensitive = false
 
+    // the repeat command is only allowed in expert mode
+    expertMode = false
+
     instancesList = []
 
     lines = []
@@ -27,6 +30,10 @@ class CodeRunner {
 
     setStepDelay(delay) {
         this.stepDelay = delay
+    }
+
+    setExpertMode(enabled) {
+        this.expertMode = enabled
     }
 
     clearObjects() {
@@ -124,14 +131,16 @@ class CodeRunner {
             return
         var line = this.lines[lineNumber].toString()
         
-        if (line.includes('*wiederhole'.toLocaleLowerCase()) || line.includes('endewiederhole'.toLocaleLowerCase())) {
+        // keywords are case insensitive, just like in checkSyntax and checkSemantics
+        var command = line.trim().toLocaleLowerCase()
+        if (command == '*wiederhole' || command == 'endewiederhole') {
             if (this.repeatCount == 0) {
                 this.repeat = false
             } else {
                 this.repeatCount--
             }
             return true
-        } else if (line.includes('wiederhole'.toLocaleLowerCase())) {
+        } else if (command.match('wiederhole [0-9]+ mal:')) {
             setActiveLine(lineNumber)
             this.repeatCount = Number.parseInt(line.split(' ')[1]) - 1 // because I am checking at the end - repeat 0 times is semantically forbidden
             if (this.repeatCount > 0) {
@@ -216,6 +225,8 @@ class CodeRunner {
         
         var tokens = []
         if (line.toLocaleLowerCase().match('wiederhole [0-9]+ mal:')) {
+            if (!this.expertMode)
+                throw new ExpertModeRequiredError(lineNumber)
             tokens = line.split(' ')
             var repeatCount = Number.parseInt(tokens[1])
             if (isNaN(repeatCount) || repeatCount <= 0)
@@ -223,8 +234,11 @@ class CodeRunner {
             return
         }
 
-        if (line.toLocaleLowerCase() == '*wiederhole' || line.toLocaleLowerCase() == 'endewiederhole')
+        if (line.toLocaleLowerCase() == '*wiederhole' || line.toLocaleLowerCase() == 'endewiederhole') {
+            if (!this.expertMode)
+                throw new ExpertModeRequiredError(lineNumber)
             return
+        }
 
         line = line.replaceAll(' ', '')
         line = line.replaceAll('\t', '')

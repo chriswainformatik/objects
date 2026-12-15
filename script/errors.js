@@ -77,6 +77,14 @@ class IllegalIdentifierError extends Error {
     }
 }
 
+class ExpertModeRequiredError extends Error {
+    constructor(lineNumber) {
+        super('Repeat command requires expert mode')
+        this.lineNumber = lineNumber
+        this.germanText = 'Der Befehl <b><i>wiederhole</i></b> funktioniert nur im Experten-Modus. Du kannst ihn in den Einstellungen einschalten.'
+    }
+}
+
 class IllegalRepeatCountNumber extends Error {
     constructor(lineNumber, repeatCount) {
         super('Illega repeat count: ' + repeatCount)

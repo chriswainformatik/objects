@@ -182,8 +182,11 @@
                 <div class="form-check">
                     <input class="form-check-input" type="checkbox" value="" id="check-expert-mode">
                     <label class="form-check-label" for="check-expert-mode">
-                        Experten-Modus (BETA) <span class="badge rounded-pill text-bg-secondary">?</span>
+                        Experten-Modus
                     </label>
+                    <button type="button" id="btn-show-expert-mode-help"
+                        class="badge rounded-pill text-bg-secondary border-0" data-bs-toggle="modal"
+                        data-bs-target="#expert-mode-modal" aria-label="Experten-Modus erklären">?</button>
                 </div>
             </div>
             <div class="container mt-4">
@@ -618,6 +621,41 @@
                     </div>
                     <div class="modal-footer">
                         <button id="btn-insert-example-code" type="button" class="btn btn-primary"
+                            data-bs-dismiss="modal">Einfügen</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expert mode explanation modal -->
+        <div class="modal fade" id="expert-mode-modal" tabindex="-1" aria-labelledby="expert-mode-modal-label"
+            aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="expert-mode-modal-label">Experten-Modus: Befehle wiederholen</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>
+                            Im Experten-Modus kannst du Befehle mehrmals ausführen lassen, ohne sie mehrmals
+                            aufzuschreiben. Beispiel:
+                        </p>
+                        <textarea id="expert-mode-example-editor"></textarea>
+                        <ul class="mt-3">
+                            <li><code>wiederhole 5 mal:</code> legt fest, wie oft wiederholt wird.</li>
+                            <li>Alle Befehle dazwischen werden wiederholt.</li>
+                            <li><code>endewiederhole</code> beendet die Wiederholung.</li>
+                        </ul>
+                        <p>Der Kreis bewegt sich also 5-mal um 50 nach rechts, insgesamt um 250.</p>
+                        <div class="text-secondary">
+                            Damit das funktioniert, muss in den Einstellungen der Haken bei <i>Experten-Modus</i>
+                            gesetzt sein. Möchtest du das Beispiel direkt einfügen?
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="btn-insert-expert-mode-example" type="button" class="btn btn-primary"
                             data-bs-dismiss="modal">Einfügen</button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
                     </div>

@@ -53,6 +53,7 @@ var runner = undefined
 var popovers = []
 
 var editorExampleCode = undefined
+var editorExpertModeExample = undefined
 
 
 /**
@@ -80,6 +81,12 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('check-enable-autocomplete').checked = enableAutocomplete
 
     document.getElementById('check-enable-autocomplete').addEventListener('change', (e) => toggleAutocompletion(e.target.checked))
+
+    // expert mode (enables the repeat command)
+    var expertMode = localStorage.getItem('expert-mode') == 'true'
+    runner.setExpertMode(expertMode)
+    document.getElementById('check-expert-mode').checked = expertMode
+    document.getElementById('check-expert-mode').addEventListener('change', (e) => runner.setExpertMode(e.target.checked))
 
     // save and load handlers
     document.getElementById('btn-confirm-save-file').addEventListener('click', () => {
@@ -121,6 +128,25 @@ document.addEventListener('DOMContentLoaded', function () {
     })
     document.getElementById('btn-insert-example-code').addEventListener('click', () => editor.setValue(editor.getValue() + generateExampleCode() + '\n'))
 
+    // expert mode explanation
+    document.getElementById('expert-mode-modal').addEventListener('shown.bs.modal', () => {
+        if (editorExpertModeExample == undefined) {
+            editorExpertModeExample = CodeMirror.fromTextArea(document.getElementById('expert-mode-example-editor'), {
+                lineNumbers: true,
+                mode: "objectslang",
+                readOnly: 'nocursor'
+            })
+            editorExpertModeExample.setSize(null, 'auto')
+            editorExpertModeExample.setValue(generateExpertModeExampleCode())
+        }
+    })
+    document.getElementById('btn-insert-expert-mode-example').addEventListener('click', () => {
+        var code = editor.getValue()
+        if (code != '' && !code.endsWith('\n'))
+            code += '\n'
+        editor.setValue(code + generateExpertModeExampleCode() + '\n')
+    })
+
 }, false)
 
 
@@ -130,6 +156,13 @@ document.addEventListener('DOMContentLoaded', function () {
 function generateExampleCode() {
     var exampleCode = 'k1:KREIS\nk1.FüllfarbeSetzen("blau")\n\nr1:RECHTECK\nr1.PositionSetzen(250, 100)'
     return exampleCode
+}
+
+/**
+ * Example code for the repeat command, shown in the expert mode explanation.
+ */
+function generateExpertModeExampleCode() {
+    return 'ball:KREIS\nwiederhole 5 mal:\n    ball.NachRechtsBewegen(50)\nendewiederhole'
 }
 
 /**
