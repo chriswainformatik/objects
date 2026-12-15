@@ -59,9 +59,14 @@ You can use Objects! directly in your web browser without any installation:
 3. For local usage: Open `index.html` directly in your browser.
 
 ### Option 2: Installation Script
-Run the automated installation script via bash:
+**Linux / macOS:** Run the installation script via bash:
 ```bash
 curl -sSL https://raw.githubusercontent.com/chriswainformatik/objects/main/install.sh | bash
+```
+
+**Windows:** Run the installation script in PowerShell:
+```powershell
+irm https://raw.githubusercontent.com/chriswainformatik/objects/main/install.ps1 | iex
 ```
 
 ---

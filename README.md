@@ -60,9 +60,14 @@ Objects! ohne Installation direkt im Browser ausprobieren:
 3. Für die lokale Nutzung: Öffne die Datei `index.html` direkt im Browser.
 
 ### Option 2: Installationsskript
-Führe das automatisierte Installationsskript über die Bash aus:
+**Linux / macOS:** Führe das Installationsskript über die Bash aus:
 ```bash
 curl -sSL https://raw.githubusercontent.com/chriswainformatik/objects/main/install.sh | bash
+```
+
+**Windows:** Führe das Installationsskript in der PowerShell aus:
+```powershell
+irm https://raw.githubusercontent.com/chriswainformatik/objects/main/install.ps1 | iex
 ```
 
 ---

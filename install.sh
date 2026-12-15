@@ -6,6 +6,7 @@
 # Usage:
 #   ./install.sh [DEST]
 #   If DEST is omitted the script will prompt and default to /var/www/objects/objects-latest
+#   Piped: curl -sSL <url>/install.sh | bash -s -- [DEST]
 # 
 # Requirements:
 #   curl, unzip, (optional) jq, (optional) rsync
@@ -14,7 +15,7 @@
 # - Downloads the repository's latest release ZIP (prefers attached .zip assets)
 # - Backs up non-empty destination to DEST_backup_TIMESTAMP
 # - Unpacks release contents into DEST
-# - Sets ownership to www-data:www-data (unless run as www-data)
+# - Sets ownership to www-data:www-data (unless run as www-data or that user does not exist)
 
 set -euo pipefail
 
@@ -67,7 +68,12 @@ curl -fL "$asset_url" -o "$dl_path"
 
 [ -s "$dl_path" ] || { echo "Download failed or empty." >&2; exit 1; }
 
-read -r -p "Unpack to [default: ${DEFAULT_DEST}]: " dest
+dest="${1:-}"
+# Read the answer from the terminal, not stdin: with "curl ... | bash", stdin is
+# this script itself, so a plain read would swallow the next line of code.
+if [ -z "$dest" ] && { : </dev/tty; } 2>/dev/null; then
+  read -r -p "Unpack to [default: ${DEFAULT_DEST}]: " dest </dev/tty
+fi
 dest="${dest:-$DEFAULT_DEST}"
 dest="$(eval echo "$dest")"
 
@@ -97,6 +103,8 @@ shopt -s dotglob
 entries=( "$extract_dir"/* )
 shopt -u dotglob
 
+mkdir -p "$dest"
+
 # Use rsync if available for a robust copy (preserves permissions, handles busy mounts)
 if command -v rsync >/dev/null 2>&1; then
   echo "Using rsync to copy files..."
@@ -116,7 +124,9 @@ fi
 
 # Only set ownership to www-data:www-data if the script runner is not www-data
 current_user="$(id -un)"
-if [ "$current_user" != "www-data" ]; then
+if ! id -u www-data >/dev/null 2>&1; then
+  echo "User www-data does not exist on this system; skipping chown."
+elif [ "$current_user" != "www-data" ]; then
   echo "Setting ownership to www-data:www-data for ${dest} ..."
   chown -R www-data:www-data "$dest"
 else
