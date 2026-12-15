@@ -89,7 +89,7 @@ let globalClassesList = [
             {
                 name: 'FüllfarbeSetzen',
                 parameters: [
-                    'string' // f
+                    'color' // f
                 ],
             },
             {
@@ -107,13 +107,13 @@ let globalClassesList = [
             {
                 name: 'LinienfarbeSetzen',
                 parameters: [
-                    'string'
+                    'color'
                 ]
             },
             {
                 name: 'LinienartSetzen',
                 parameters: [
-                    'string'
+                    'lineStyle'
                 ]
             },
             ...shapeMethods,
@@ -174,7 +174,7 @@ let globalClassesList = [
             {
                 name: 'FüllfarbeSetzen',
                 parameters: [
-                    'string' // f
+                    'color' // f
                 ]
             },
             {
@@ -198,13 +198,13 @@ let globalClassesList = [
             {
                 name: 'LinienfarbeSetzen',
                 parameters: [
-                    'string'
+                    'color'
                 ]
             },
             {
                 name: 'LinienartSetzen',
                 parameters: [
-                    'string'
+                    'lineStyle'
                 ]
             },
             ...shapeMethods,
@@ -265,7 +265,7 @@ let globalClassesList = [
             {
                 name: 'FüllfarbeSetzen',
                 parameters: [
-                    'string' // f
+                    'color' // f
                 ]
             },
             {
@@ -289,13 +289,13 @@ let globalClassesList = [
             {
                 name: 'LinienfarbeSetzen',
                 parameters: [
-                    'string'
+                    'color'
                 ]
             },
             {
                 name: 'LinienartSetzen',
                 parameters: [
-                    'string'
+                    'lineStyle'
                 ]
             },
             ...shapeMethods,
@@ -329,13 +329,13 @@ let globalClassesList = [
             {
                 name: 'ObjektAufnehmen',
                 parameters: [
-                    'string' // name
+                    'object' // name
                 ],
             },
             {
                 name: 'ObjektEntfernen',
                 parameters: [
-                    'string' // name
+                    'object' // name
                 ]
             },
             {

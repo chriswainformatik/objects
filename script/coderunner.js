@@ -310,11 +310,8 @@ class CodeRunner {
                     if (isNaN(Number.parseInt(methodArguments[i])))
                         throw new MyIllegalArgumentError(lineNumber, methodName, methodArguments[i], theMethod.parameters[i])
 
-                } else if (theMethod.parameters[i] == 'string') {
-                    // check if string is allowed value or object name
-                    if (globalAllowedValues.find(v => v == methodArguments[i]) == undefined
-                        && this.instancesList.find(instance => instance.name == methodArguments[i]) == undefined)
-                        throw new MyIllegalArgumentError(lineNumber, methodName, methodArguments[i])
+                } else if (!this.isAllowedValue(theMethod.parameters[i], methodArguments[i])) {
+                    throw new MyIllegalArgumentError(lineNumber, methodName, methodArguments[i])
                 }
             }
             if (className == 'GRUPPE')
@@ -322,6 +319,25 @@ class CodeRunner {
         }
 
         return true
+    }
+
+    /**
+     * Checks if a value is allowed for a (non-number) parameter type.
+     * 
+     * @param {string} parameterType 'color', 'lineStyle' or 'object' (name of an existing object)
+     * @param {string} value 
+     */
+    isAllowedValue(parameterType, value) {
+        switch (parameterType) {
+            case 'color':
+                return Object.hasOwn(globalColorNames, value)
+            case 'lineStyle':
+                return Object.hasOwn(globalLineStyleNames, value)
+            case 'object':
+                return this.instancesList.some(inst => inst.name == value)
+            default:
+                return false
+        }
     }
 
     /**

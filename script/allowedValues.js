@@ -1,32 +1,4 @@
-/**
- * Allowed values are of the following types:
- *  - colors
- *  - line style
- */
-let globalAllowedValues = [
-    'rot',
-    'grün',
-    'gruen',
-    'gelb',
-    'blau',
-    'schwarz',
-    'weiß',
-    'weiss',
-    'pink',
-    'hellblau',
-    'braun',
-    'hellgrün',
-    'hellgruen',
-    'orange',
-    'lila',
-    'türkis',
-    'tuerkis',
-    'durchgezogen',
-    'standard',
-    'gestrichelt',
-    'gepunktet',
-]
-
+// allowed colors
 let globalColorNames = {
     rot: 'red',
     grün: 'green',
@@ -47,6 +19,7 @@ let globalColorNames = {
     tuerkis: 'MediumTurquoise'
 }
 
+// allowed line styles
 let globalLineStyleNames = {
     durchgezogen: 'solid',
     standard: 'solid',

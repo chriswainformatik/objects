@@ -266,10 +266,11 @@ function updateDOMObject(shape) {
 /**
  * Helper function to define different line styles.
  * 
+ * @param {*} context context to draw on, its line width determines the dash lengths
  * @param {*} lineStyle 
  * @returns 
  */
-function getLineDash(lineStyle) {
+function getLineDash(context, lineStyle) {
     if (lineStyle == 'solid') {
         return []
     } else if (lineStyle == 'dashed') {
@@ -297,7 +298,7 @@ function drawShape(context, points, type, lineStyle = 'solid') {
     if (type == 'fill') {
         context.fill()
     } else if (type == 'stroke') {
-        context.setLineDash(getLineDash(lineStyle))
+        context.setLineDash(getLineDash(context, lineStyle))
         context.stroke()
     }
 }
@@ -378,6 +379,7 @@ function redrawCanvas(shapesList) {
         } else if (shape.type == 'circle') {
             ctx.beginPath()
             ctx.arc(shape.x, shape.y, shape.w / 2, 0, 2 * Math.PI, false)
+            ctx.setLineDash(getLineDash(ctx, shape.lineStyle))
             ctx.stroke()
             ctx.fill()
             /*
@@ -389,7 +391,7 @@ function redrawCanvas(shapesList) {
             */
         } else if (shape.type == 'rectangle') {
             ctx.fillRect(shape.x, shape.y - shape.h, shape.w, shape.h)
-            ctx.setLineDash(getLineDash(shape.lineStyle))
+            ctx.setLineDash(getLineDash(ctx, shape.lineStyle))
             ctx.strokeRect(shape.x, shape.y - shape.h, shape.w, shape.h)
         } else if (shape.type == 'group' && shape.w > 0 && shape.h > 0) {
             // place a div on top of the canvas instead of drawing to it so you can toggle visibility on hover
