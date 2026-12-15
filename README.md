@@ -27,11 +27,24 @@ Objects! ohne Installation direkt im Browser ausprobieren:
 - **Didaktische Syntax & Hilfestellung:**
   - `dach:DREIECK` — Instanziiert das Objekt `dach` der Klasse `DREIECK` und zeigt es an.
   - `dach.PositionSetzen(100, 200)` — Ändert die Attributwerte und aktualisiert die Position auf der Zeichenfläche.
+  - `dach.NachRechtsBewegen(50)` — Verschiebt das Objekt um die angegebene Strecke (ebenso nach links, oben und unten).
+- **Gruppen:** Objekte mit der Klasse `GRUPPE` zusammenfassen und gemeinsam bewegen.
+  - `haus:GRUPPE` — Erzeugt eine leere Gruppe.
+  - `haus.ObjektAufnehmen(dach)` / `haus.ObjektEntfernen(dach)` — Nimmt ein Objekt in die Gruppe auf bzw. entfernt es wieder. Gruppen können auch andere Gruppen enthalten.
+  - Die Objektkarten werden als Objektdiagramm mit der Beziehung „enthält“ dargestellt. Der Umriss einer Gruppe erscheint, wenn der Mauszeiger über der Zeichenfläche oder der Objektkarte der Gruppe steht.
+- **Experten-Modus:** Befehle mehrfach ausführen lassen. Der Modus wird in den Einstellungen eingeschaltet und dort mit einem Beispiel erklärt.
+  ```
+  ball:KREIS
+  wiederhole 5 mal:
+      ball.NachRechtsBewegen(50)
+  endewiederhole
+  ```
 - **Integrierte Hilfe:** Alle verfügbaren Klassen, Attribute und Methoden in der Seitenleiste einblenden.
 - **Intelligente Fehlerbehandlung:** Benutzerfreundliche Fehlermeldungen mit konkreten Hinweisen zur Behebung von Syntaxfehlern.
 - **Bedien- & Entwicklerkomfort:**
   - Intelligente Code-Vervollständigung.
   - Ein- und ausblendbares Gitternetz und Zahlenwerte
+  - Ausführungsgeschwindigkeit per Schieberegler einstellen, auch während das Programm läuft.
 - **Speichern & Exportieren:**
   - Lokale Speicherung von Benutzereinstellungen im Browser.
   - Programme aus lokalen Dateien laden und in Dateien speichern.
@@ -57,9 +70,8 @@ curl -sSL https://raw.githubusercontent.com/chriswainformatik/objects/main/insta
 ## 🗺️ Weitere geplante Features
  - [ ] Hinzufügen weiterer Methoden (z.B. animierte Bewegung)
  - [ ] Sichtbar bzw. unsichtbar setzen von Objekten
- - [ ] Gruppieren von Objekten
  - [ ] Bühnen-Objekt (z.B. zur Manipulation des Hintergrunds)
- - [ ] Kontrollstrukturen
+ - [ ] Weitere Kontrollstrukturen (z.B. bedingte Anweisungen)
 
 ---
 
