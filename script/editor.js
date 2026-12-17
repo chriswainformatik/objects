@@ -88,6 +88,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // expert mode (enables the repeat command)
     var expertMode = localStorage.getItem('expert-mode') == 'true'
+    // set this to always true for the moment
+    expertMode = true
     runner.setExpertMode(expertMode)
     document.getElementById('check-expert-mode').checked = expertMode
     document.getElementById('check-expert-mode').addEventListener('change', (e) => runner.setExpertMode(e.target.checked))

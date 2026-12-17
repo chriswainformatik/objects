@@ -31,7 +31,7 @@ You can use Objects! directly in your web browser without any installation:
   - `haus:GRUPPE` — Creates an empty group.
   - `haus.ObjektAufnehmen(dach)` / `haus.ObjektEntfernen(dach)` — Adds an object to the group or removes it again. Groups can also contain other groups.
   - Object cards are arranged as an object diagram showing the "contains" relation. A group's outline appears when hovering over the canvas or the group's object card.
-- **Expert Mode:** Repeat commands without writing them multiple times. Enable the mode in the settings, where it is also explained with an example.
+- **Advanced Mode:** Repeat commands without writing them multiple times. An explanation and an example can be found in the help section.
   ```
   ball:KREIS
   wiederhole 5 mal:

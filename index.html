@@ -180,14 +180,16 @@
                         Objektkarten anzeigen
                     </label>
                 </div>
-                <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="" id="check-expert-mode">
+                <div class="form-check d-none">
+                    <input class="form-check-input" type="checkbox" value="" id="check-expert-mode" checked="true">
                     <label class="form-check-label" for="check-expert-mode">
                         Experten-Modus
                     </label>
+                    <!--
                     <button type="button" id="btn-show-expert-mode-help"
                         class="badge rounded-pill text-bg-secondary border-0" data-bs-toggle="modal"
                         data-bs-target="#expert-mode-modal" aria-label="Experten-Modus erklären">?</button>
+                    -->
                 </div>
             </div>
             <div class="container mt-4">
@@ -274,6 +276,12 @@
                     <p>
                         <span class="text-danger">Achtung:</span> Du kannst nur Methoden von Objekten aufrufen, die du
                         vorher erzeugt hast!
+                    </p>
+
+                    <p class="mt-2">
+                        <b>Für Fortgeschrittene:</b> Du kannst außerdem Wiederholungen verwenden. <button type="button" id="btn-show-expert-mode-help"
+                        class="badge rounded-pill text-bg-secondary border-0" data-bs-toggle="modal"
+                        data-bs-target="#expert-mode-modal" aria-label="Experten-Modus erklären">?</button>
                     </p>
                 </div>
 
@@ -690,12 +698,12 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="expert-mode-modal-label">Experten-Modus: Befehle wiederholen</h5>
+                        <h5 class="modal-title" id="expert-mode-modal-label">Befehle wiederholen</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
                     </div>
                     <div class="modal-body">
                         <p>
-                            Im Experten-Modus kannst du Befehle mehrmals ausführen lassen, ohne sie mehrmals
+                            Du kannst Befehle mehrmals ausführen lassen, ohne sie mehrmals
                             aufzuschreiben. Beispiel:
                         </p>
                         <textarea id="expert-mode-example-editor"></textarea>
@@ -705,13 +713,16 @@
                             <li><code>endewiederhole</code> beendet die Wiederholung.</li>
                         </ul>
                         <p>Der Kreis bewegt sich also 5-mal um 50 nach rechts, insgesamt um 250.</p>
+                        <p>Verschachtelte Wiederholungen sind derzeit noch nicht möglich.</p>
+                        <!--
                         <div class="text-secondary">
                             Damit das funktioniert, muss in den Einstellungen der Haken bei <i>Experten-Modus</i>
                             gesetzt sein. Möchtest du das Beispiel direkt einfügen?
                         </div>
+                        -->
                     </div>
                     <div class="modal-footer">
-                        <button id="btn-insert-expert-mode-example" type="button" class="btn btn-primary"
+                        <button id="btn-insert-expert-mode-example" type="button" class="btn btn-primary d-none"
                             data-bs-dismiss="modal">Einfügen</button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
                     </div>

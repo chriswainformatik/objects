@@ -32,7 +32,7 @@ Objects! ohne Installation direkt im Browser ausprobieren:
   - `haus:GRUPPE` — Erzeugt eine leere Gruppe.
   - `haus.ObjektAufnehmen(dach)` / `haus.ObjektEntfernen(dach)` — Nimmt ein Objekt in die Gruppe auf bzw. entfernt es wieder. Gruppen können auch andere Gruppen enthalten.
   - Die Objektkarten werden als Objektdiagramm mit der Beziehung „enthält“ dargestellt. Der Umriss einer Gruppe erscheint, wenn der Mauszeiger über der Zeichenfläche oder der Objektkarte der Gruppe steht.
-- **Experten-Modus:** Befehle mehrfach ausführen lassen. Der Modus wird in den Einstellungen eingeschaltet und dort mit einem Beispiel erklärt.
+- **Für Fortgeschrittene:** Befehle mehrfach ausführen lassen. Erklärung und Beispiel befinden sich in der Hilfeleiste.
   ```
   ball:KREIS
   wiederhole 5 mal:
