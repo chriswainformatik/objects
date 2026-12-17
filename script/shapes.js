@@ -103,8 +103,8 @@ class RECHTECK extends SHAPE {
         this.w = b
     }
 
-    längesetzen(l) {
-        this.h = l
+    höhesetzen(h) {
+        this.h = h
     }
 
     positionsetzen(x, y) {
